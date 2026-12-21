@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SONU BOT</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0b1120;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background-color: #151f32;
+      padding: 30px;
+      border-radius: 16px;
+      width: 85%;
+      max-width: 340px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    h2 {
+      color: #38bdf8;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background-color: #0f172a;
+      color: #ffffff;
+      margin-bottom: 15px;
+      box-sizing: border-box;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    #status {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>SONU BOT</h2>
+    <input type="text" id="roomInput" placeholder="Enter Room ID or Link..." />
+    <button onclick="enterRoom()">Enter Room</button>
+    <p id="status"></p>
+  </div>
+
+  <script>
+    async function enterRoom() {
+      const input = document.getElementById("roomInput").value.trim();
+      const status = document.getElementById("status");
+      if (!input) {
+        status.textContent = "Please enter a Room ID or Link.";
+        return;
+      }
+      status.textContent = "Connecting...";
+      try {
+        const res = await fetch(`https://sonu-bot-server.onrender.com/change_room?room=${encodeURIComponent(input)}`);
+        const data = await res.text();
+        status.textContent = res.ok ? "Done! " + data : "Error: " + data;
+      } catch (err) {
+        status.textContent = "Server error. Try again.";
+      }
+    }
+  </script>
+</body>
+</html>
